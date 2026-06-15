@@ -1,0 +1,15 @@
+# 编译产物
+target/
+
+# IDEA 配置
+.idea/
+*.iml
+
+# 测试临时文件
+test_seckill.py
+test_orderid.py
+diagnose.py
+
+# 系统文件
+.DS_Store
+Thumbs.db

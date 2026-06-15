@@ -1,0 +1,16 @@
+package com.seckill.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.io.Serializable;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class SeckillMessage implements Serializable {
+    private Long userId;
+    private Long activityId;
+    private Long goodsId;
+    private Long orderId;
+}

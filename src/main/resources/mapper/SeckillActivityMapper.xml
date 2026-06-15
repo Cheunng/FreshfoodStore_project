@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seckill.mapper.SeckillActivityMapper">
+    <resultMap id="ActivityWithGoods" type="com.seckill.entity.SeckillActivity">
+        <id column="id" property="id"/>                    <!-- 主键用 <id> -->
+        <result column="goods_id" property="goodsId"/>
+        <result column="seckill_price" property="seckillPrice"/>
+        <result column="stock_count" property="stockCount"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="create_time" property="createTime"/>
+        <!-- 下面三个来自 goods 表 -->
+        <result column="goods_name" property="goodsName"/>
+        <result column="goods_img" property="goodsImg"/>
+        <result column="goods_price" property="goodsPrice"/>
+    </resultMap>
+    <select id="selectById" resultType="com.seckill.entity.SeckillActivity">
+        select id,goods_id,seckill_price,stock_count,start_time,end_time,create_time
+        from seckill_activity where id=#{id}
+    </select>
+    <select id="selectAllWithGoods" resultMap="ActivityWithGoods">
+        SELECT
+            a.id, a.goods_id, a.seckill_price, a.stock_count,
+            a.start_time, a.end_time, a.create_time,
+            g.goods_name, g.goods_img, g.goods_price
+        FROM seckill_activity a
+                 LEFT JOIN goods g ON a.goods_id = g.id
+        WHERE a.end_time > NOW() ORDER BY a.start_time
+            ASC
+    </select>
+    <select id="selectByIdWithGoods" resultMap="ActivityWithGoods">
+        SELECT
+            a.id, a.goods_id, a.seckill_price, a.stock_count,
+            a.start_time, a.end_time, a.create_time,
+            g.goods_name, g.goods_img, g.goods_price
+        FROM seckill_activity a
+                 LEFT JOIN goods g ON a.goods_id = g.id
+        WHERE a.id = #{id}
+    </select>
+    <update id="reduceStock">
+        update seckill_activity set stock_count=stock_count-1
+        where id=#{activityId} and stock_count>0
+    </update>
+
+
+</mapper>

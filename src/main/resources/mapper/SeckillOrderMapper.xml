@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seckill.mapper.SeckillOrderMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into
+        seckill_order(user_id,goods_id,activity_id,order_id,status)
+        values(#{userId},#{goodsId},#{activityId},#{orderId},#{status})
+    </insert>
+    <select id="selectByUserAndActivity" resultType="com.seckill.entity.SeckillOrder">
+        SELECT id, user_id, goods_id, activity_id, order_id, status, create_time
+        FROM seckill_order
+        WHERE user_id = #{userId} AND activity_id = #{activityId}
+    </select>
+    <select id="selectByUserId" resultType="com.seckill.entity.SeckillOrder">
+        SELECT id, user_id, goods_id, activity_id, order_id, status, create_time
+        FROM seckill_order
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+    </select>
+    <update id="updateStatus">
+        UPDATE seckill_order SET status = #{status}
+        WHERE order_id = #{orderId}
+    </update>
+
+
+</mapper>

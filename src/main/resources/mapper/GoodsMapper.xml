@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seckill.mapper.GoodsMapper">
+        <select id="selectById" resultType="com.seckill.entity.Goods">
+            select id,goods_name,goods_title,goods_img,goods_detail,goods_price,goods_stock
+            from goods where id=#{id}
+        </select>
+        <select id="selectAll" resultType="com.seckill.entity.Goods">
+            select id,goods_name,goods_title,goods_img,goods_detail,goods_price,goods_stock
+            from goods order by create_time desc
+        </select>
+        <update id="updateStock">
+            update goods set goods_stock = goods_stock - 1
+            where id = #{id} and goods_stock > 0
+        </update>
+
+
+</mapper>
